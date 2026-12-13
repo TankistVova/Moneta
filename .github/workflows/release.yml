@@ -1,0 +1,27 @@
+name: Publish APK release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Download and verify the completed APK
+        id: apk
+        run: node scripts/prepare-release.cjs
+      - name: Publish release with APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.ref_name }}
+          APK_PATH: ${{ steps.apk.outputs.apk_path }}
+        run: >-
+          gh release create "$RELEASE_TAG" "$APK_PATH"
+          --verify-tag --title "Монета ${RELEASE_TAG#v}"
+          --notes-file docs/RELEASE-NOTES.md
+          --prerelease
