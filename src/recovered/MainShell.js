@@ -1,6 +1,7 @@
 // Recovered from the project's preserved web build on 2026-12-13.
 // Screen behavior and styles are retained; native platform APIs are restored.
 const dependencies = {
+  847: require('../screens/ReportsScreen'),
   892: require('react/compiler-runtime'),
   803: require('@expo/vector-icons/MaterialCommunityIcons'),
   39: require('react'),
@@ -83,7 +84,7 @@ const dependencies = {
       onEdit: E
     }) : null, e[5] = p, e[6] = O) : O = e[6];
     e[7] !== p ? (q = "analytics" === p ? (0, _.jsx)(y.AnalyticsScreen, {}) : null, e[7] = p, e[8] = q) : q = e[8];
-    e[9] !== p ? (F = "more" === p ? (0, _.jsx)(S.MoreScreen, {}) : null, e[9] = p, e[10] = F) : F = e[10];
+    e[9] !== p ? (F = "more" === p ? (0, _.jsx)(S.MoreScreen, {}) : "reports" === p ? (0, _.jsx)(dependencies[847].ReportsScreen, {}) : null, e[9] = p, e[10] = F) : F = e[10];
     e[11] !== H || e[12] !== O || e[13] !== q || e[14] !== F ? (R = (0, _.jsxs)(u.default, {
       style: C.screen,
       children: [H, O, q, F]
@@ -153,6 +154,8 @@ const dependencies = {
     label: '\u0410\u043d\u0430\u043b\u0438\u0442\u0438\u043a\u0430',
     icon: 'chart-donut',
     activeIcon: 'chart-donut-variant'
+  }, {
+    id: 'reports', label: 'Отчёты', icon: 'file-chart-outline', activeIcon: 'file-chart',
   }, {
     id: 'more',
     label: '\u0415\u0449\u0451',

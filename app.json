@@ -2,7 +2,7 @@
   "expo": {
     "name": "Монета",
     "slug": "moneta",
-    "version": "1.0.1",
+    "version": "1.1.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "moneta",
@@ -23,7 +23,7 @@
         "android.permission.USE_BIOMETRIC",
         "android.permission.USE_FINGERPRINT"
       ],
-      "versionCode": 2
+      "versionCode": 3
     },
     "web": {
       "output": "static",
@@ -53,7 +53,8 @@
           "faceIDPermission": "Разрешить «Монете» использовать Face ID для доступа к ключу шифрования."
         }
       ],
-      "expo-sqlite"
+      "expo-sqlite",
+      "expo-sharing"
     ],
     "experiments": {
       "typedRoutes": true,
