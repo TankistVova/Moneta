@@ -1,10 +1,10 @@
 {
-  "version": "1.0.1",
-  "versionCode": 2,
+  "version": "1.1.0",
+  "versionCode": 3,
   "packageName": "ru.moneta.securebudget",
-  "buildId": "8494915a-487f-4080-8f89-957a71ae3fd1",
-  "apkUrl": "https://expo.dev/artifacts/eas/72afnA5UEvRRyUPOzdE3h9W9QAHrUG_CHMs_cZP_3zk.apk",
-  "sha256": "d3d4fbdf77f90bf7d6ba65843a4cc77da4198a5826aa14a1238e02388f93f613",
+  "buildId": "861ecb70-0397-49c1-8384-44cab8f4ade6",
+  "apkUrl": "https://expo.dev/artifacts/eas/79JJoWJs50t_g1doB0KE9Dx8G8BqcQjdncfRcXbDYGI.apk",
+  "sha256": "2268b1d25bca56e3965ccbbe4b40b3e4e706d95dd897bccff3ce176f634ea1dd",
   "certificateSha256": "efbb4dfe4ea65f7fc6506697828ee3efe5ea023b8bcbbf1f7a7709718e529f15",
-  "bytes": 117607227
+  "bytes": 117663367
 }
