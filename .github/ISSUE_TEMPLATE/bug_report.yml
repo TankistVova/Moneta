@@ -1,0 +1,34 @@
+name: Ошибка в приложении
+description: Сообщить о проблеме в «Монете»
+title: "[Ошибка] "
+body:
+  - type: markdown
+    attributes:
+      value: "Опишите проблему на вымышленных данных. Не публикуйте личный журнал, PDF с личными операциями или ключ шифрования."
+  - type: input
+    id: version
+    attributes:
+      label: Версия приложения и Android
+      placeholder: "Монета 1.1.0, Android 15"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Как воспроизвести
+      description: Какие действия приводят к ошибке?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Ожидаемый результат
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Что произошло
+      description: Текст ошибки и, при необходимости, скриншот без личных данных.
+    validations:
+      required: true

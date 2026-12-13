@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420" role="img" aria-labelledby="title desc">
+  <title id="title">Монета — личный финансовый дневник</title>
+  <desc id="desc">Учёт доходов и расходов, недельные и месячные отчёты, экспорт в PDF.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#071C46"/><stop offset="1" stop-color="#174EA6"/></linearGradient>
+    <linearGradient id="coin" x2="1" y2="1"><stop stop-color="#7AB5FF"/><stop offset="1" stop-color="#3475E2"/></linearGradient>
+  </defs>
+  <rect width="1280" height="420" rx="24" fill="url(#bg)"/>
+  <circle cx="1220" cy="22" r="300" fill="#4589F5" opacity=".14"/>
+  <circle cx="1125" cy="410" r="230" fill="#80C5FF" opacity=".08"/>
+  <g font-family="Arial, sans-serif">
+    <rect x="64" y="58" width="68" height="68" rx="21" fill="url(#coin)"/>
+    <text x="82" y="109" font-size="50" fill="white" font-weight="700">₽</text>
+    <text x="153" y="108" font-size="22" fill="#ADCDF8" letter-spacing="3">ЛИЧНЫЕ ФИНАНСЫ</text>
+    <text x="60" y="222" font-size="84" fill="white" font-weight="700">Монета</text>
+    <text x="65" y="270" font-size="29" fill="#DFEBFF">Ваш финансовый дневник</text>
+    <text x="65" y="315" font-size="23" fill="#ADCDF8">Учёт, аналитика и отчёты в PDF</text>
+    <rect x="65" y="354" width="8" height="8" rx="4" fill="#6CE1B7"/>
+    <text x="85" y="365" font-size="17" fill="#C0D6F8">Без регистрации. Данные на устройстве.</text>
+    <g transform="translate(826 63) rotate(7 168 160)">
+      <rect x="15" y="13" width="326" height="304" rx="25" fill="#031330" opacity=".2"/>
+      <rect width="326" height="304" rx="25" fill="#F7FAFF"/>
+      <rect x="26" y="28" width="58" height="38" rx="10" fill="#E5EEFF"/>
+      <text x="38" y="54" font-size="20" fill="#174EA6" font-weight="700">PDF</text>
+      <text x="27" y="113" font-size="29" fill="#0B1E40" font-weight="700">Мои отчёты</text>
+      <rect x="26" y="139" width="130" height="43" rx="12" fill="#174EA6"/>
+      <text x="45" y="167" font-size="19" fill="white">Неделя</text>
+      <rect x="168" y="139" width="130" height="43" rx="12" fill="#E5EEFF"/>
+      <text x="190" y="167" font-size="19" fill="#174EA6">Месяц</text>
+      <rect x="27" y="210" width="44" height="54" rx="8" fill="#C1ECDD"/>
+      <rect x="82" y="228" width="44" height="36" rx="8" fill="#9CBDEB"/>
+      <rect x="137" y="197" width="44" height="67" rx="8" fill="#6A99E3"/>
+      <rect x="192" y="218" width="44" height="46" rx="8" fill="#A3C4F2"/>
+      <rect x="247" y="187" width="44" height="77" rx="8" fill="#174EA6"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,18 @@
+name: Предложение
+description: Предложить улучшение «Монеты»
+title: "[Идея] "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Какую задачу нужно решить?
+      description: Опишите ситуацию, в которой не хватает возможности.
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Как это должно работать?
+      description: Какой результат вы хотите получить в приложении?
+    validations:
+      required: true
