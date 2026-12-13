@@ -1,56 +1,101 @@
-# Welcome to your Expo app 👋
+# Монета
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+«Монета» — защищённый мобильный финансовый дневник на React Native. Приложение работает без сервера: пользователь вручную добавляет доходы и расходы, следит за лимитами и анализирует траты, а финансовая история хранится локально в зашифрованном виде.
 
-## Get started
+При первом запуске журнал пуст: тестовые операции и регистрация пользователя не используются.
 
-1. Install dependencies
+## Возможности MVP
 
-   ```bash
-   npm install
-   ```
+- вход через системную биометрию Android/iOS;
+- добавление и редактирование доходов и расходов;
+- история с поиском, фильтрами и удалением;
+- баланс, доходы и расходы за текущий месяц;
+- диаграмма категорий и динамика по месяцам;
+- редактируемые месячные лимиты;
+- автоматическая блокировка после 30 секунд в фоне;
+- локальное AES-256-GCM-шифрование финансового журнала.
 
-2. Start the app
+## Технологии
 
-   ```bash
-   npx expo start
-   ```
+- React Native 0.86 + Expo SDK 57;
+- TypeScript и Expo Router;
+- `expo-local-authentication` для системной биометрии;
+- `expo-crypto` для AES-256-GCM;
+- `expo-secure-store` для хранения ключа через Android Keystore/iOS Keychain;
+- `expo-sqlite/kv-store` для зашифрованного контейнера данных;
+- `react-native-svg` для диаграмм.
 
-In the output, you'll find options to open the app in a
+## Запуск
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+Требуется Node.js 22.13 или новее.
 
 ```bash
-npm run reset-project
+npm install
+npm run android
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Для проверки интерфейса в браузере:
 
-### Other setup steps
+```bash
+npm run web
+```
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+Веб-версия помечена как демонстрационная: полноценная биометрия и Android Keystore доступны только в нативной сборке.
 
-## Learn more
+## Проверка
 
-To learn more about developing your project with Expo, look at the following resources:
+```bash
+npm run typecheck
+npm run lint
+npm run export:android
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Модель защиты
 
-## Join the community
+Финансовые данные сериализуются в единый контейнер и шифруются AES-256-GCM. Отдельный 256-битный ключ создаётся на устройстве и сохраняется через SecureStore; на Android SecureStore использует Android Keystore. После длительного ухода приложения в фон ключ удаляется из оперативного состояния, и приложение снова требует системную аутентификацию.
 
-Join our community of developers creating universal apps.
+Границы проекта: приложение не подключается к банкам, не выполняет платежи и не хранит реквизиты карт. Резервное копирование и облачная синхронизация в MVP не входят.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Документация проекта
+
+- [Отчёт о проделанной работе](docs/ОТЧЕТ.md)
+- [Дизайн-документ](docs/ДИЗАЙН-ДОКУМЕНТ.md)
+- [План проверки и выпуска](docs/ПЛАН-ТЕСТИРОВАНИЯ.md)
+- [Предоставленный отчёт](docs/materials/Otchet_Tvorcheskiy_proekt.docx)
+- [Предоставленная презентация](docs/materials/moneta_with_new_cover_animated.pptx)
+
+Проверка сохранения и повторного открытия: `node scripts/test-vault.cjs`.
+При ошибке чтения приложение сохраняет существующие ключ и контейнер без автоматического сброса.
+
+## Восстановление и исправление 1.0.1
+
+13 декабря 2026 года проект восстановлен из сохранившейся веб-сборки:
+в найденной папке отсутствовали исходники `src` и `scripts`, а Git содержал
+только начальный шаблон. Происхождение восстановленных экранов описано в
+[src/recovered/README.md](src/recovered/README.md). Нативные сервисы хранения,
+состояние приложения и регрессионные тесты восстановлены отдельно.
+
+Исправлена передача Base64 в Android API AES: контейнер явно декодируется в
+`Uint8Array`. Ошибка чтения больше не заменяет ключ и журнал. Запись выполняется
+последовательно; интерфейс подтверждает изменение только после успешного
+сохранения. Повторный вход ожидает завершения записи.
+
+```bash
+npm ci
+npm test
+npm run typecheck
+npm run lint
+npm run export:android
+npx eas-cli build --platform android --profile preview
+```
+
+Тесты запускают реальную установленную веб-реализацию Expo AES через Web Crypto,
+нативные и веб-адаптеры хранилища и новые JavaScript-контексты. Для Android
+дополнительно проверяется требование передачи байтов в `fromCombined`.
+Платформенные хранилища заменены тестовыми: необходима отдельная приёмка APK
+на устройстве по [плану проверки](docs/ПЛАН-ТЕСТИРОВАНИЯ.md).
+
+Версия обновления — `1.0.1`, Android `versionCode` — `2`, пакет —
+`ru.moneta.securebudget`. Для обновления поверх прежнего приложения требуется
+прежняя подпись из проекта EAS `tankistvova/moneta`. Не удаляйте прежнее
+приложение перед обновлением: удаление может лишить доступа к сохранённому ключу.

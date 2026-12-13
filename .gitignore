@@ -7,6 +7,8 @@ node_modules/
 .expo/
 dist/
 web-build/
+dist-*/
+builds/
 expo-env.d.ts
 
 # Native
@@ -32,6 +34,12 @@ yarn-error.*
 
 # local env files
 .env*.local
+.env
+credentials.json
+docs/.design-web/
+docs/.report-qa/
+.claude/
+.vscode/
 
 # typescript
 *.tsbuildinfo
